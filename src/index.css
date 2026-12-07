@@ -1,0 +1,242 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --t-botanical: #398b18;
+  --t-deep-botanical: #174b24;
+  --t-fresh-leaf: #70b92c;
+  --t-warm-ivory: #fffbea;
+  --t-pale-sage: #eef5e7;
+  --t-warm-cream: #f7f2df;
+  --t-charcoal: #263229;
+
+  --t-bg-primary: var(--t-warm-ivory);
+  --t-bg-secondary: var(--t-warm-cream);
+  --t-surface: #ffffff;
+  --t-surface-elevated: var(--t-pale-sage);
+  --t-text-primary: var(--t-charcoal);
+  --t-text-secondary: rgba(38, 50, 41, 0.78);
+  --t-text-muted: rgba(38, 50, 41, 0.6);
+  --t-heading: var(--t-deep-botanical);
+  --t-accent: var(--t-botanical);
+  --t-accent-secondary: var(--t-fresh-leaf);
+  --t-accent-highlight: var(--t-botanical);
+  --t-border: rgba(38, 50, 41, 0.11);
+}
+
+.dark {
+  --t-bg-primary: #111a14;
+  --t-bg-secondary: #19251c;
+  --t-surface: #223027;
+  --t-surface-elevated: #2b3a30;
+  --t-text-primary: #f5f7f2;
+  --t-text-secondary: #b5c1b5;
+  --t-text-muted: #89988b;
+  --t-heading: #f5f7f2;
+  --t-accent: #70b92c;
+  --t-accent-secondary: #8bcb56;
+  --t-accent-highlight: #a5d977;
+  --t-border: #354439;
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    background-color: var(--t-bg-primary);
+    color: var(--t-text-primary);
+    transition: background-color 180ms ease, color 180ms ease;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--t-bg-primary);
+    color: var(--t-text-primary);
+    overflow-x: clip;
+    min-height: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+    color: var(--t-heading);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  select,
+  textarea {
+    color: var(--t-text-primary);
+  }
+
+  .font-mono-num {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.t-top-toolbar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.5rem);
+  padding-bottom: 0.5rem;
+  padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .t-top-toolbar {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.t-admin-toolbar {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+  padding-bottom: 0.75rem;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .t-admin-toolbar {
+    padding-left: max(2rem, env(safe-area-inset-left, 0px));
+    padding-right: max(2rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.t-bottom-nav {
+  padding-top: 0.25rem;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.25rem);
+  padding-left: max(0.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.25rem, env(safe-area-inset-right, 0px));
+}
+
+.t-main-scroll {
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .t-main-scroll {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.t-auth-shell {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1.5rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 2rem);
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 640px) {
+  .t-auth-shell {
+    padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+  }
+}
+
+.t-drawer-header {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 1rem);
+  padding-bottom: 1rem;
+  padding-left: max(1.25rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1.25rem, env(safe-area-inset-right, 0px));
+}
+
+.t-drawer-footer {
+  padding-top: 1rem;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
+}
+
+.t-modal-safe {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 1rem);
+}
+
+.t-modal-body-safe {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+.t-floating-bottom {
+  bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 1024px) {
+  .t-floating-bottom {
+    bottom: 1.5rem;
+  }
+}
+
+.t-tab-strip {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(38, 50, 41, 0.2);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(181, 193, 181, 0.22);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(57, 139, 24, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(112, 185, 44, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 2px;
+}
+

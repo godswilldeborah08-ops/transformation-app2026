@@ -1,0 +1,6 @@
+{
+  "name": "Transformation",
+  "description": "A unified environment for intentional living and continuous personal growth.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
